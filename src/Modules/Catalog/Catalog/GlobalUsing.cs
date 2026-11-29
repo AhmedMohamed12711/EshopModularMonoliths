@@ -17,6 +17,7 @@ global using Microsoft.AspNetCore.Http;
 global using Microsoft.Extensions.Logging;
 global using Microsoft.AspNetCore.Routing;
 global using FluentValidation;
+global using Catalog.Products.Exceptions;
 //global using Shared.Seed;
 //global using Catalog.Contracts.Products.Dtos;
 //global using Catalog.Products.Exceptions;

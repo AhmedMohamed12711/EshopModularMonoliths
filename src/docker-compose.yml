@@ -1,6 +1,7 @@
-version: '3.4'
 services:
     eshopdb:
         image: postgres:17
+    seq:
+        image: datalust/seq:latest
 volumes:
     postgres_eshopdb:

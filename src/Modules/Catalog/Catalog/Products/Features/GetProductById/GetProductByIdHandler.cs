@@ -1,7 +1,4 @@
-﻿
-using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
-
-namespace Catalog.Products.Features.GetProductById;
+﻿namespace Catalog.Products.Features.GetProductById;
 
 public record GetProductByIdQuery(Guid Id):IQuery<GetProductByIdResult>;
 public record GetProductByIdResult(ProductDto Product);
@@ -15,7 +12,7 @@ internal class GetProductByIdHandler(CatalogdbContext dbContext) : IQueryHandler
 
         if (product == null)
         {
-            throw new ArgumentException($"Product not found :{query.Id}");
+            throw new ProductNotFoundException(query.Id);
         }
         var productDto = product.Adapt<ProductDto>();
 

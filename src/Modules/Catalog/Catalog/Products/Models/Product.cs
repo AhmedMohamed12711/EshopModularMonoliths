@@ -37,7 +37,6 @@ public class Product:Aggregate<Guid>
         Category = category;
         Description = description;
         ImageFile = imagefile;
-        Price = price;
 
         //TODO:if price has changed ,raise ProductPriceChanged domain events
         if (Price != price)
