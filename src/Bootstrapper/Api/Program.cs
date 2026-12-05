@@ -1,6 +1,8 @@
 var builder = WebApplication.CreateBuilder(args);
 
 //Add Service to container 
+
+//common services: carter, mediatr, fluentvalidation, masstransit
 var catalogAssembly = typeof(CatalogModule).Assembly;
 var basketAssembly = typeof(BasketModule).Assembly;
 var orderingAssembly = typeof(OrderingModule).Assembly;
@@ -9,9 +11,16 @@ var orderingAssembly = typeof(OrderingModule).Assembly;
 builder.Services
     .AddCarterWithAssemblies(catalogAssembly, basketAssembly, orderingAssembly);
 
-//builder.Services
-//    .AddMediatRWithAssemblies(catalogAssembly, basketAssembly, orderingAssembly);
+builder.Services
+    .AddMediatRWithAssemblies(catalogAssembly, basketAssembly, orderingAssembly);
 
+builder.Services
+    .AddMassTransitWithAssemblies(builder.Configuration,catalogAssembly,basketAssembly,orderingAssembly);
+
+builder.Services.AddStackExchangeRedisCache(options =>
+{
+    options.Configuration = builder.Configuration.GetConnectionString("Redis");
+});
 
 builder.Host.UseSerilog((context, config) =>
 {

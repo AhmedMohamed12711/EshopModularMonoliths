@@ -7,7 +7,13 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\..\Shared\Shared.Messaging\Shared.Messaging.csproj" />
     <ProjectReference Include="..\..\..\Shared\Shared\Shared.csproj" />
+    <ProjectReference Include="..\..\Catalog\Catalog.Contarcts\Catalog.Contarcts.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Basket\Features\CheckoutBasket\" />
   </ItemGroup>
 
 </Project>

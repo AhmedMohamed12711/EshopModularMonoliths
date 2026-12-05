@@ -1,5 +1,4 @@
 ﻿using MediatR;
-using Shared.CQRS;
 
 namespace Shared.Contracts.CQRS;
 public interface IQueryHandler<in TQuery, TResponse>

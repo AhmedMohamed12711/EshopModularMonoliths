@@ -13,18 +13,12 @@ public static class CatalogModule
     public static IServiceCollection AddCatalogModule(this IServiceCollection services
         ,IConfiguration configuration)
     {
-        services.AddMediatR(config =>
-        {
-            config.RegisterServicesFromAssemblies(Assembly.GetExecutingAssembly());
-            config.AddOpenBehavior(typeof(ValidationBehavior<,>));
-            config.AddOpenBehavior(typeof(LoggingBehavior<,>));
-        });
+       
         var connectionString = configuration.GetConnectionString("Database");
 
         services.AddScoped<ISaveChangesInterceptor, AuditableEntityInterceptor>();
         services.AddScoped<ISaveChangesInterceptor, DispatchDomainEventsInterceptor>();
 
-        services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
 
         services.AddDbContext<CatalogdbContext>((sp, options) =>
         {
