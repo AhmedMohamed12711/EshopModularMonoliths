@@ -13,8 +13,4 @@
     <ProjectReference Include="..\..\Catalog\Catalog.Contarcts\Catalog.Contarcts.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Basket\Features\CheckoutBasket\" />
-  </ItemGroup>
-
 </Project>
