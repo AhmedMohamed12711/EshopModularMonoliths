@@ -23,7 +23,8 @@ public static class CatalogModule
         services.AddDbContext<CatalogdbContext>((sp, options) =>
         {
             options.AddInterceptors(sp.GetServices<ISaveChangesInterceptor>());
-            options.UseNpgsql(connectionString);
+            options.UseNpgsql(connectionString, npgsqlOptions =>
+                npgsqlOptions.MigrationsHistoryTable("__EFMigrationsHistory", "catalog"));
         });
 
         services.AddScoped<IDataSeeder, CatalogDataSeeding>();

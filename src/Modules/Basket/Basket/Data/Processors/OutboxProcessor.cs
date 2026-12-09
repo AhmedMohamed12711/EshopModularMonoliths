@@ -19,6 +19,7 @@ public class OutboxProcessor
                 var dbContext = scope.ServiceProvider.GetRequiredService<BasketDbContext>();
                 var outboxMessages = await dbContext.OutboxMessages
                     .Where(m => m.ProcessedOn == null)
+                    .OrderBy(m => m.OccuredOn)
                     .ToListAsync(stoppingToken);
 
                 foreach (var message in outboxMessages)
@@ -39,11 +40,10 @@ public class OutboxProcessor
                     await bus.Publish(eventMessage, stoppingToken);
 
                     message.ProcessedOn = DateTime.UtcNow;
+                    await dbContext.SaveChangesAsync(stoppingToken);
 
                     logger.LogInformation("Successfully processed outbox message with ID: {Id}", message.Id);
                 }
-
-                await dbContext.SaveChangesAsync(stoppingToken);
             }
             catch (Exception ex)
             {

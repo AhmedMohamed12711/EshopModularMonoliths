@@ -21,7 +21,8 @@ public static class BasketModule
         services.AddDbContext<BasketDbContext>((sp, options) =>
         {
             options.AddInterceptors(sp.GetServices<ISaveChangesInterceptor>());
-            options.UseNpgsql(connectionString);
+            options.UseNpgsql(connectionString, npgsqlOptions =>
+                npgsqlOptions.MigrationsHistoryTable("__EFMigrationsHistory", "basket"));
         });
 
         services.AddScoped<IBasketRepository, BasketRepository>();

@@ -4,16 +4,35 @@ using Shared.Messaging.Events;
 
 namespace Ordering.Orders.EventHandlers;
 public class BasketCheckoutIntegrationEventHandler
-    (ISender sender, ILogger<BasketCheckoutIntegrationEventHandler> logger)
+    (ISender sender, OrderingDbContext dbContext, ILogger<BasketCheckoutIntegrationEventHandler> logger)
     : IConsumer<BasketCheckoutIntegrationEvent>
 {
     public async Task Consume(ConsumeContext<BasketCheckoutIntegrationEvent> context)
     {
-        logger.LogInformation("Integration Event handled: {IntegrationEvent}", context.Message.GetType().Name);
+        logger.LogInformation("Integration Event handled: {IntegrationEvent} ({EventId})",
+            context.Message.GetType().Name, context.Message.EventId);
+
+        var alreadyProcessed = await dbContext.InboxMessages
+            .AnyAsync(x => x.Id == context.Message.EventId, context.CancellationToken);
+
+        if (alreadyProcessed)
+        {
+            logger.LogWarning("Duplicate integration event ignored: {EventId}", context.Message.EventId);
+            return;
+        }
 
         // Create new order and start order fullfillment process
         var createOrderCommand = MapToCreateOrderCommand(context.Message);
-        await sender.Send(createOrderCommand);
+        await sender.Send(createOrderCommand, context.CancellationToken);
+
+        dbContext.InboxMessages.Add(new InboxMessage
+        {
+            Id = context.Message.EventId,
+            EventType = context.Message.EventType,
+            ProcessedOn = DateTime.UtcNow
+        });
+
+        await dbContext.SaveChangesAsync(context.CancellationToken);
     }
 
     private CreateOrderCommand MapToCreateOrderCommand(BasketCheckoutIntegrationEvent message)
